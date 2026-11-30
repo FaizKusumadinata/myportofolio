@@ -44,12 +44,15 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'main',
-    'rest_framework',
+    "corsheaders",
+    "rest_framework",
+    # TODO: Add DRF's built-in authtoken app
 ]
 
 REST_FRAMEWORK = {
  'DEFAULT_AUTHENTICATION_CLASSES': [
- 'rest_framework.authentication.SessionAuthentication'],
+ 'rest_framework.authentication.SessionAuthentication',
+ 'rest_framework.authentication.TokenAuthentication'],
  'DEFAULT_PERMISSION_CLASSES': [
  'rest_framework.permissions.IsAuthenticatedOrReadOnly'],
  'DEFAULT_PAGINATION_CLASS': \
@@ -64,10 +67,13 @@ REST_FRAMEWORK = {
  'rest_framework.parsers.MultiPartParser'],
 }
 
+CORS_ALLOW_ALL_ORIGINS = True
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'corsheader.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
